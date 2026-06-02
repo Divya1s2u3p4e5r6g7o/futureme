@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureMe | Nitish's Founder Labs</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Future<span>Me</span></div>
+        <div class="brand-lab">Nitish's Founder Labs</div>
+    </header>
+
+    <!-- Main Container for setup form -->
+    <main id="setup-view" class="container">
+        <div class="glass-panel form-panel">
+            <h1>Meet Your Future</h1>
+            <h2>Establish a temporal connection with your future self.</h2>
+            
+            <form id="connection-form" onsubmit="event.preventDefault(); initiateConnection();">
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="user-name">What is your first name?</label>
+                        <input type="text" id="user-name" placeholder="e.g. Nitish" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="user-age">What is your current age?</label>
+                        <input type="number" id="user-age" value="25" min="1" max="120" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="future-year">What year are you connecting to?</label>
+                    <input type="number" id="future-year" value="2030" min="2025" max="2100" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="core-goal">What is your primary dream or goal right now?</label>
+                    <input type="text" id="core-goal" placeholder="e.g., Launching my startup, writing a novel, getting fit" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="current-struggle">What is your biggest current struggle?</label>
+                    <input type="text" id="current-struggle" placeholder="e.g., Procrastination, fear of failure, lack of focus" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="one-year-vision">Where do you want to be in 12 months?</label>
+                    <input type="text" id="one-year-vision" placeholder="e.g., Having a working prototype and my first 100 users" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Choose the tone of your future self:</label>
+                    <div class="tone-selector">
+                        <button type="button" class="tone-pill active" data-tone="Motivational">Motivational</button>
+                        <button type="button" class="tone-pill" data-tone="Brutally Honest">Brutally Honest</button>
+                        <button type="button" class="tone-pill" data-tone="Calm Mentor">Calm Mentor</button>
+                        <button type="button" class="tone-pill" data-tone="CEO Mode">CEO Mode</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    <span>Open Neural Link</span>
+                    <div class="glow-effect"></div>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Loading View -->
+    <main id="loading-view" class="container">
+        <div class="loading-wrapper">
+            <div class="orb"></div>
+            <h2 id="loading-text">Aligning temporal frequencies...</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Result / Reflection View -->
+    <main id="result-view" class="container">
+        <div class="glass-panel result-panel">
+            <div class="result-header">
+                <span class="timeline-badge" id="result-year-badge">2030 Connection</span>
+                <h1>Your Future Self Speaks</h1>
+            </div>
+
+            <!-- Future Identity Card -->
+            <div class="identity-card">
+                <h3>Future Identity</h3>
+                <p id="res-identity"></p>
+            </div>
+
+            <!-- Future Message Letter -->
+            <div class="message-card">
+                <div class="quote-icon">“</div>
+                <p id="res-message"></p>
+            </div>
+
+            <!-- Action Grid: Moves & Habits -->
+            <div class="info-grid">
+                <div class="info-box moves-box">
+                    <h4>Next 3 Moves</h4>
+                    <ol id="res-moves"></ol>
+                </div>
+
+                <div class="info-box habit-box">
+                    <h4>Daily Micro-Habit</h4>
+                    <p id="res-habit"></p>
+                </div>
+
+                <div class="info-box warning-box">
+                    <h4>Temporal Warning</h4>
+                    <p id="res-warning"></p>
+                </div>
+            </div>
+
+            <!-- Future Mantra -->
+            <div class="mantra-card">
+                <span class="mantra-label">Your Mantra</span>
+                <div id="res-mantra" class="mantra-text">ACTION CURES FEAR</div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-row">
+                <button class="action-btn secondary-btn" onclick="startChatView()">
+                    Start Chat with Future Self
+                </button>
+                <button class="action-btn secondary-btn copy-btn" onclick="copyReflection()">
+                    Copy Reflection
+                </button>
+                <button class="action-btn text-btn" onclick="resetForm()">
+                    New Connection
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chat View -->
+    <main id="chat-view" class="container">
+        <div class="glass-panel chat-panel">
+            <div class="chat-header">
+                <h3>Connected to: <span id="display-name">You</span> in <span id="display-year">2030</span></h3>
+                <span class="status-indicator">● Online</span>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+                <!-- Messages populated dynamically -->
+            </div>
+            
+            <div class="typing-indicator" id="typing-indicator">Future self is thinking...</div>
+
+            <div class="chat-input-area">
+                <input type="text" id="message-input" placeholder="Ask your future self a question..." onkeypress="handleKeyPress(event)">
+                <button class="send-btn" onclick="sendMessage()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="chat-footer">
+                <button class="text-btn" onclick="showResultView()">← Back to Reflection</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="toast">Reflection copied to clipboard!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
